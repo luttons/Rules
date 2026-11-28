@@ -1,7 +1,9 @@
 # Merge.yaml 尾部内联规则（直连）
-# 来源：Merge.yaml 第 389-10407 行，按策略拆分，去重后 8316 条（原始 10019 条，78 条完全重复已删）
+# 来源：Merge.yaml 第 389-10407 行，按策略拆分，去重后 8316 条（原始 10019 条，78 条完全重复已删）；另加 Merge.yaml 第 387-388、10408 行的 GEOIP,LAN/CN（2 条）
 # 格式：Loon / Surge .list（TYPE,pattern[,no-resolve]），由 Loon-from-Merge.conf 的 [Remote Rule] 引用
 # 托管：推到 luttons/Rules 仓库根目录后，Loon 用 raw.githubusercontent.com 地址引用
+GEOIP,LAN,no-resolve
+GEOIP,CN,no-resolve
 DOMAIN-KEYWORD,lkvod
 DOMAIN-SUFFIX,acl4.ssr
 DOMAIN-SUFFIX,ip6-localhost

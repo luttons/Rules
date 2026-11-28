@@ -1,7 +1,11 @@
 # Merge.yaml 尾部内联规则（走节点选择）
-# 来源：Merge.yaml 第 389-10407 行，按策略拆分，去重后 20 条（原始 10019 条，78 条完全重复已删）
+# 来源：Merge.yaml 第 389-10407 行，按策略拆分，去重后 20 条（原始 10019 条，78 条完全重复已删）；另加 Merge.yaml 第 364-368 行的 5 条自定义规则（xn--ngstr-lra8j.com 与尾部重复，已去重）
 # 格式：Loon / Surge .list（TYPE,pattern[,no-resolve]），由 Loon-from-Merge.conf 的 [Remote Rule] 引用
 # 托管：推到 luttons/Rules 仓库根目录后，Loon 用 raw.githubusercontent.com 地址引用
+DOMAIN-SUFFIX,googleapis.cn
+DOMAIN-SUFFIX,gstatic.com
+DOMAIN-SUFFIX,github.io
+DOMAIN,v2rayse.com
 DOMAIN-SUFFIX,xn--ngstr-lra8j.com
 DOMAIN-SUFFIX,services.googleapis.cn
 IP-CIDR,120.232.181.162/32,no-resolve
