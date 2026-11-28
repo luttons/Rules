@@ -1,0 +1,25 @@
+# Nodnsleak-all-proxy.list — nodnsleak.ini 全部代理规则按策略合并（快照，2026-11-28，共 20 条）
+# 来源：nodnsleak.ini 的 9 条 ACL4SSR 规则源 + 2 条内联域名，按 ini 原顺序去重（先出现的为准）
+# 用法：Loon → 配置 → 远程规则 → + → 粘贴 https://raw.githubusercontent.com/luttons/Rules/main/Nodnsleak-all-proxy.list，策略选 PROXY
+# 注意：这是 2026-11-28 的快照，源站（ACL4SSR）之后的新规则不会自动进来；要刷新找 Muse 重新合并。
+# 添加顺序：先加 PROXY，再加 DIRECT，最后加 REJECT（与 ini 原顺序一致：谷歌中国 IP 在前，中国域名白名单在广告拦截之前）。
+DOMAIN-SUFFIX,xn--ngstr-lra8j.com
+DOMAIN-SUFFIX,services.googleapis.cn
+IP-CIDR,120.232.181.162/32,no-resolve
+IP-CIDR,120.241.147.226/32,no-resolve
+IP-CIDR,120.253.253.226/32,no-resolve
+IP-CIDR,120.253.255.162/32,no-resolve
+IP-CIDR,120.253.255.34/32,no-resolve
+IP-CIDR,120.253.255.98/32,no-resolve
+IP-CIDR,180.163.150.162/32,no-resolve
+IP-CIDR,180.163.150.34/32,no-resolve
+IP-CIDR,180.163.151.162/32,no-resolve
+IP-CIDR,180.163.151.34/32,no-resolve
+IP-CIDR,203.208.39.0/24,no-resolve
+IP-CIDR,203.208.40.0/24,no-resolve
+IP-CIDR,203.208.41.0/24,no-resolve
+IP-CIDR,203.208.43.0/24,no-resolve
+IP-CIDR,203.208.50.0/24,no-resolve
+IP-CIDR,220.181.174.162/32,no-resolve
+IP-CIDR,220.181.174.226/32,no-resolve
+IP-CIDR,220.181.174.34/32,no-resolve
