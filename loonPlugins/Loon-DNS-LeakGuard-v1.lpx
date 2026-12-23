@@ -1,0 +1,49 @@
+#!name = DNS 防泄漏守卫
+#!desc = 追加国内加密 DoH、关闭 TUN IPv6、拒绝 App 自带 DNS 绕过（53/853）、局域网与国内 IP 直连。插件只能追加不能替换主配置 DNS，主配置需配合：删掉普通/system DNS、hijack-dns = *:53、代理模式 TUN Only、关闭 DNS 查询回落。
+#!author = Muse
+#!system = iOS,iPadOS,tvOS,macOS
+#!loon_version = 3.5.3
+#!date = 2026-12-23
+#!tag = DNS,防泄漏,分流
+
+# ============================================================
+# 这是 Loon-DNS-LeakGuard-v1.conf 的插件版，能装进现有配置
+# 里叠加使用，不用换整份配置。但插件权限有限，以下几件
+# 事插件做不到，必须在主配置/App 里手动完成，否则防泄漏
+# 不成立：
+# 1. 主配置 [General] 删掉 dns-server（普通 UDP 和 system
+#    都删）。插件的 doh-server 只是追加，主配置若留着普通
+#    DNS，Loon 会并发查询取最快，仍可能明文泄漏。
+# 2. 主配置加 hijack-dns = *:53（插件不支持这个字段）。
+# 3. 代理模式选 TUN Only（配置 → 高级配置 → 代理模式）。
+# 4. 配置 → DNS → DNS 服务器 → 查询回落，关闭。
+# 另外插件带不了订阅、策略组和远程规则表（Global/China
+# 那种几万条的表只能放主配置 [Remote Rule]），所以插件版
+# 的分流只有下面这些内联规则，完整分流仍靠主配置。
+# ============================================================
+
+[General]
+doh-server = https://dns.alidns.com/dns-query,https://doh.pub/dns-query
+real-ip = *.lan,*.local,*.home.arpa,*.in-addr.arpa,*.ip6.arpa,*.msftconnecttest.com,*.msftncsi.com,pool.ntp.org
+skip-proxy = 192.168.0.0/16,10.0.0.0/8,172.16.0.0/12,localhost,*.local
+bypass-tun = localhost,*.local
+ipv6-vif = off
+
+[Rule]
+# 堵 App 自带 DNS 绕过：UDP 53 靠主配置 hijack-dns 劫持，
+# 这里拒绝 TCP DNS(53) 与 DoT(853)。
+DEST-PORT,53,REJECT
+DEST-PORT,853,REJECT
+# 私有/保留地址直连
+IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
+IP-CIDR,169.254.0.0/16,DIRECT,no-resolve
+# 国内域名与国内 IP 直连；未命中的流量由主配置规则/FINAL 决定
+DOMAIN-SUFFIX,cn,DIRECT
+GEOIP,CN,DIRECT
+
+[Host]
+*.cn = server:https://dns.alidns.com/dns-query
